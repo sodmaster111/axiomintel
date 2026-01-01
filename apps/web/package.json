@@ -1,0 +1,16 @@
+{
+  "name": "@axiomintel/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.2",
+    "@astrojs/rss": "^4.0.1",
+    "@astrojs/sitemap": "^3.1.5",
+    "astro": "^4.16.3"
+  }
+}

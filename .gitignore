@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+apps/web/dist
+apps/web/.astro
+apps/worker/dist
+npm-debug.log*

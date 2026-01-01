@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+---
+<BaseLayout>
+  <section class="hero">
+    <p class="tag">AxiomIntel Dispatch</p>
+    <h1>Latest signal on AI, infrastructure, and product execution.</h1>
+    <p>Short, tactical briefings built for operators shipping real systems.</p>
+  </section>
+
+  {posts.map((post) => (
+    <article class="card">
+      <h2><a href={`/posts/${post.slug}`}>{post.data.title}</a></h2>
+      <p>{post.data.description}</p>
+      <div class="tags">
+        {post.data.tags.map((tag) => (
+          <a class="tag" href={`/tags/${tag}`}>{tag}</a>
+        ))}
+      </div>
+      <p><small>{post.data.pubDate.toLocaleDateString()}</small></p>
+    </article>
+  ))}
+</BaseLayout>

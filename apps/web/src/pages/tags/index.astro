@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+const tagMap = new Map();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagMap.set(tag, (tagMap.get(tag) ?? 0) + 1);
+  }
+}
+const tags = Array.from(tagMap.entries()).sort((a, b) => b[1] - a[1]);
+---
+<BaseLayout title="Tags">
+  <section class="hero">
+    <h1>Tags</h1>
+    <p>Browse the archive by theme.</p>
+  </section>
+  <div class="card">
+    <div class="tags">
+      {tags.map(([tag, count]) => (
+        <a class="tag" href={`/tags/${tag}`}>{tag} ({count})</a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

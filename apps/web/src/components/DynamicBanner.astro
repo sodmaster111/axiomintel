@@ -1,0 +1,14 @@
+---
+import { getBannerForTags } from '../data/bannerConfig';
+const { tags } = Astro.props;
+const banner = getBannerForTags(tags ?? []);
+---
+{banner ? (
+  <section class="banner">
+    <div>
+      <h2>{banner.headline}</h2>
+      <p>{banner.body}</p>
+    </div>
+    <a class="button" href={banner.ctaUrl} rel="sponsored nofollow">{banner.ctaText}</a>
+  </section>
+) : null}
