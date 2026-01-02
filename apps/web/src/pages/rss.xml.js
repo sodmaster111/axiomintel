@@ -1,8 +1,11 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { getPostExcerpt } from '../utils/posts';
 
 export async function GET(context) {
-  const posts = await getCollection('posts');
+  const posts = (await getCollection('posts')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
   return rss({
     title: 'AxiomIntel',
     description: 'Signal-rich AI research and systems intelligence.',
@@ -10,7 +13,7 @@ export async function GET(context) {
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
-      description: post.data.description,
+      description: getPostExcerpt(post),
       link: `/posts/${post.slug}`
     }))
   });

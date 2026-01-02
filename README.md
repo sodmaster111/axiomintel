@@ -40,11 +40,30 @@ Add a post by creating an MDX file in `apps/web/src/content/posts` with frontmat
 ```mdx
 ---
 title: "Post title"
-description: "Short summary for lists and SEO."
+description: "Short summary for lists and SEO (optional if excerpt is provided)."
+excerpt: "Optional fallback summary if description is omitted."
 pubDate: 2024-10-20
 tags: ["ai", "ops"]
 affiliate: false
 ---
+```
+
+Posts are sourced only from `apps/web/src/content/posts`.
+
+### Tags
+
+Tags are derived from the `tags` array in frontmatter. `/tags` lists all tags with counts, and `/tags/[tag]` lists posts by that tag in newest-first order.
+
+### SEO
+
+- RSS feed: `/feed.xml`
+- Sitemap: `/sitemap-index.xml`
+
+## Web commands
+
+```bash
+npm -w apps/web run dev
+npm -w apps/web run build
 ```
 
 ## Affiliate banners

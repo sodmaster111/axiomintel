@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { formatPostDate, getPostExcerpt } from '../utils/posts';
 
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -16,13 +17,13 @@ const posts = (await getCollection('posts'))
   {posts.map((post) => (
     <article class="card">
       <h2><a href={`/posts/${post.slug}`}>{post.data.title}</a></h2>
-      <p>{post.data.description}</p>
+      <p><small>{formatPostDate(post.data.pubDate)}</small></p>
+      <p>{getPostExcerpt(post)}</p>
       <div class="tags">
         {post.data.tags.map((tag) => (
           <a class="tag" href={`/tags/${tag}`}>{tag}</a>
         ))}
       </div>
-      <p><small>{post.data.pubDate.toLocaleDateString()}</small></p>
     </article>
   ))}
 </BaseLayout>
