@@ -1,0 +1,54 @@
+---
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+
+const { title, description, ogType } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+const metaTitle = title ? `${title} | AxiomIntel` : 'AxiomIntel';
+const metaDescription = description ?? 'Signal-rich AI research and systems intelligence.';
+const metaOgType = ogType ?? 'website';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {canonical ? <link rel="canonical" href={canonical.href} /> : null}
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    {canonical ? <meta property="og:url" content={canonical.href} /> : null}
+    <meta property="og:type" content={metaOgType} />
+    <meta property="og:site_name" content="AxiomIntel" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <link rel="alternate" type="application/rss+xml" title="AxiomIntel RSS" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="/">AxiomIntel</a>
+        <nav>
+          <a href="/tags">Tags</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>Signal-first AI research. Built in public.</p>
+        <AffiliateDisclosure />
+      </div>
+    </footer>
+  </body>
+</html>

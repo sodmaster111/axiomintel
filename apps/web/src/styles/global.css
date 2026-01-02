@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f4ef;
+  --ink: #1f1a12;
+  --accent: #c65b2a;
+  --muted: #6c5f54;
+  --card: #fffaf3;
+  --border: #e4ddd2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fff5e8 0%, var(--bg) 55%);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: #fffdf9;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.25rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-header nav a {
+  margin-left: 1rem;
+  font-weight: 600;
+}
+
+.hero {
+  padding: 3rem 0 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  margin-bottom: 0.6rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 12px 40px rgba(26, 18, 8, 0.08);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  background: #f3ebe0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  background: #fff2df;
+  border: 1px solid #f1d4b6;
+  border-radius: 14px;
+}
+
+.banner h2 {
+  margin: 0 0 0.4rem;
+}
+
+.button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.disclosure {
+  background: #fff6ea;
+  border: 1px dashed var(--border);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  color: var(--muted);
+  margin: 1.5rem 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0 3rem;
+  margin-top: 3rem;
+  color: var(--muted);
+}
+
+.post-body h2 {
+  margin-top: 2rem;
+}
+
+.post-body p {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

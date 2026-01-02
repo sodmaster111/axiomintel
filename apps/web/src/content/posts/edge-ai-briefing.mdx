@@ -1,0 +1,23 @@
+---
+title: "Edge AI Briefing: Latency Budgets"
+description: "How to squeeze inference latency below 200ms without rewriting your stack."
+pubDate: 2024-10-01
+tags: ["ai", "infra", "latency"]
+affiliate: true
+---
+
+## The constraint
+
+Most edge deployments die at the same chokepoint: cold starts and cross-region hops.
+
+## The move
+
+1. Keep the model close to the request path.
+2. Cache embeddings with a 6-hour TTL.
+3. Pre-warm the hottest routes during off-peak cycles.
+
+## What we track
+
+- P95 end-to-end latency
+- Model load time
+- Cache hit rate

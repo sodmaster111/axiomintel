@@ -1,0 +1,12 @@
+{
+  "name": "axiomintel",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm -w apps/web run build && npm -w apps/worker run typecheck",
+    "dev": "npm -w apps/web run dev",
+    "typecheck": "npm -w apps/worker run typecheck"
+  }
+}

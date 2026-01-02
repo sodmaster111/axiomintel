@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import DynamicBanner from '../../components/DynamicBanner.astro';
+import { getCollection, getEntryBySlug } from 'astro:content';
+import { formatPostDate, getPostExcerpt } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.slug }
+  }));
+}
+
+const { slug } = Astro.params;
+const post = await getEntryBySlug('posts', slug);
+if (!post) {
+  throw new Error(`Post not found: ${slug}`);
+}
+const description = getPostExcerpt(post);
+const { Content } = await post.render();
+---
+<BaseLayout title={post.data.title} description={description} ogType="article">
+  <article class="card">
+    <h1>{post.data.title}</h1>
+    <p><small>{formatPostDate(post.data.pubDate)}</small></p>
+    <p>{description}</p>
+    <div class="tags">
+      {post.data.tags.map((tag) => (
+        <a class="tag" href={`/tags/${tag}`}>{tag}</a>
+      ))}
+    </div>
+    <section class="post-body">
+      <Content />
+    </section>
+    <AffiliateDisclosure />
+    <DynamicBanner tags={post.data.tags} />
+  </article>
+</BaseLayout>
