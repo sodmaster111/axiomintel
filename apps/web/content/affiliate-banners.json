@@ -1,0 +1,20 @@
+{
+  "default": {
+    "title": "AxiomIntel partner picks",
+    "cta": "Browse partner offers",
+    "url": "https://example.com/partners",
+    "disclaimer": "Sponsored: partner links may earn us a commission."
+  },
+  "ai": {
+    "title": "AI stack picks",
+    "cta": "See the stack",
+    "url": "https://example.com/ai-stack",
+    "disclaimer": "Sponsored: we earn from qualifying purchases."
+  },
+  "infra": {
+    "title": "Infra partners we trust",
+    "cta": "Explore providers",
+    "url": "https://example.com/infra",
+    "disclaimer": "Sponsored: we earn from qualifying purchases."
+  }
+}

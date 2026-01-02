@@ -27,10 +27,10 @@ const { Content } = await post.render();
         <a class="tag" href={`/tags/${tag}`}>{tag}</a>
       ))}
     </div>
-    <DynamicBanner tags={post.data.tags} />
-    {post.data.affiliate ? <AffiliateDisclosure /> : null}
     <section class="post-body">
       <Content />
     </section>
+    <AffiliateDisclosure />
+    <DynamicBanner tags={post.data.tags} />
   </article>
 </BaseLayout>

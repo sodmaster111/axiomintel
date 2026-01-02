@@ -1,29 +1,28 @@
-export type BannerConfig = {
-  tag: string;
-  headline: string;
-  body: string;
-  ctaText: string;
-  ctaUrl: string;
+import banners from '../../content/affiliate-banners.json';
+
+export type BannerDetails = {
+  title: string;
+  cta: string;
+  url: string;
+  disclaimer: string;
 };
 
-export const bannerConfigs: BannerConfig[] = [
-  {
-    tag: 'ai',
-    headline: 'AI stack picks',
-    body: 'Tools we actually use while shipping AI workflows.',
-    ctaText: 'See the stack',
-    ctaUrl: 'https://example.com/ai-stack'
-  },
-  {
-    tag: 'infra',
-    headline: 'Infra picks',
-    body: 'Reliable infra choices we recommend for production.',
-    ctaText: 'Explore providers',
-    ctaUrl: 'https://example.com/infra'
-  }
-];
+export type BannerConfig = BannerDetails & {
+  tag: string;
+};
+
+type BannerMap = Record<string, BannerDetails>;
+
+const bannerConfigs = banners as BannerMap;
 
 export function getBannerForTags(tags: string[]): BannerConfig | null {
   const lower = tags.map((tag) => tag.toLowerCase());
-  return bannerConfigs.find((config) => lower.includes(config.tag)) ?? null;
+  for (const tag of lower) {
+    const match = bannerConfigs[tag];
+    if (match) {
+      return { tag, ...match };
+    }
+  }
+  const fallback = bannerConfigs.default;
+  return fallback ? { tag: 'default', ...fallback } : null;
 }

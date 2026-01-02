@@ -1,13 +1,24 @@
 ---
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+
 const { title, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+const metaTitle = title ? `${title} | AxiomIntel` : 'AxiomIntel';
+const metaDescription = description ?? 'Signal-rich AI research and systems intelligence.';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} | AxiomIntel` : 'AxiomIntel'}</title>
-    <meta name="description" content={description ?? 'Signal-rich AI research and systems intelligence.'} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {canonical ? <link rel="canonical" href={canonical.href} /> : null}
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    {canonical ? <meta property="og:url" content={canonical.href} /> : null}
+    <meta property="og:type" content="website" />
+    <link rel="alternate" type="application/rss+xml" title="AxiomIntel RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,6 +42,7 @@ const { title, description } = Astro.props;
     <footer class="site-footer">
       <div class="container">
         <p>Signal-first AI research. Built in public.</p>
+        <AffiliateDisclosure />
       </div>
     </footer>
   </body>

@@ -33,6 +33,41 @@ Build:
 npm run build
 ```
 
+## Content authoring
+
+Add a post by creating an MDX file in `apps/web/src/content/posts` with frontmatter:
+
+```mdx
+---
+title: "Post title"
+description: "Short summary for lists and SEO."
+pubDate: 2024-10-20
+tags: ["ai", "ops"]
+affiliate: false
+---
+```
+
+## Affiliate banners
+
+Edit `apps/web/content/affiliate-banners.json` to map tags to banners:
+
+```json
+{
+  "default": {
+    "title": "Default banner",
+    "cta": "Call to action",
+    "url": "https://example.com",
+    "disclaimer": "Sponsored: disclosure text."
+  },
+  "ai": {
+    "title": "AI picks",
+    "cta": "See picks",
+    "url": "https://example.com/ai",
+    "disclaimer": "Sponsored: disclosure text."
+  }
+}
+```
+
 ## Environment
 
 Copy `.env.example` to `.env` and fill in provider keys locally.

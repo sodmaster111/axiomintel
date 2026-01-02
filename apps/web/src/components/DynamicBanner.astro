@@ -6,9 +6,9 @@ const banner = getBannerForTags(tags ?? []);
 {banner ? (
   <section class="banner">
     <div>
-      <h2>{banner.headline}</h2>
-      <p>{banner.body}</p>
+      <h2>{banner.title}</h2>
+      <p>{banner.disclaimer}</p>
     </div>
-    <a class="button" href={banner.ctaUrl} rel="sponsored nofollow">{banner.ctaText}</a>
+    <a class="button" href={banner.url} rel="sponsored nofollow">{banner.cta}</a>
   </section>
 ) : null}
