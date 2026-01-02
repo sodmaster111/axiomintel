@@ -100,6 +100,12 @@ npm -w apps/web run build
 npx wrangler pages deploy apps/web/dist --project-name axiomintel
 ```
 
+Web (GitHub Pages):
+
+GitHub Pages deploys on push to `main` via `.github/workflows/deploy-pages.yml`.
+Astro is configured with `site: https://sodmaster111.github.io` and `base: /axiomintel/`,
+so local preview URLs include the base path.
+
 Worker:
 
 ```bash
